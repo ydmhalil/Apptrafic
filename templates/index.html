@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trafik Levhası Tanıma</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#9888;</span>
+        <span class="logo-text">TrafikAI</span>
+      </div>
+      <div class="status-bar">
+        <span class="badge" id="badge-model">Model: Yüklenmedi</span>
+        <span class="badge" id="badge-camera">Kamera: Kapalı</span>
+        <span class="badge" id="badge-fps">FPS: --</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Sol panel: kontroller -->
+    <aside class="sidebar">
+
+      <!-- Model yükleme -->
+      <section class="card">
+        <h2 class="card-title">Model</h2>
+
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="model-file" accept=".pt" hidden />
+          <div class="upload-icon">&#8679;</div>
+          <p>YOLO .pt dosyasını buraya sürükleyin</p>
+          <p>veya</p>
+          <button class="btn btn-outline" onclick="document.getElementById('model-file').click()">
+            Dosya Seç
+          </button>
+        </div>
+        <div id="upload-progress" class="progress-wrap hidden">
+          <div class="progress-bar" id="upload-bar"></div>
+          <span id="upload-label">Yükleniyor...</span>
+        </div>
+
+        <!-- Mevcut modeller -->
+        <div id="model-list-wrap" class="mt-8">
+          <p class="label">Yüklü Modeller</p>
+          <div id="model-list" class="model-list">
+            <span class="muted">Henüz model yok</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kamera ayarları -->
+      <section class="card">
+        <h2 class="card-title">Kamera</h2>
+        <div class="form-row">
+          <label for="camera-index" class="label">Kamera İndeksi</label>
+          <input type="number" id="camera-index" class="input" value="0" min="0" max="10" />
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-start">&#9654; Başlat</button>
+          <button class="btn btn-danger" id="btn-stop" disabled>&#9646;&#9646; Durdur</button>
+        </div>
+      </section>
+
+      <!-- Güven eşiği -->
+      <section class="card">
+        <h2 class="card-title">Algılama Ayarı</h2>
+        <div class="form-row">
+          <label class="label">Güven Eşiği: <strong id="conf-label">0.50</strong></label>
+          <input type="range" id="conf-slider" class="slider" min="10" max="95" value="50" step="1" />
+        </div>
+      </section>
+
+      <!-- Sınıf listesi -->
+      <section class="card">
+        <h2 class="card-title">Tanınan Levhalar</h2>
+        <div id="class-list" class="class-list">
+          <span class="muted">Model yüklenince görünür</span>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- Orta: video + tespitler -->
+    <div class="content">
+      <div class="video-wrapper">
+        <img id="video-stream" src="" alt="Kamera akışı bekleniyor..." class="video-feed" />
+        <div id="no-stream" class="no-stream">
+          <div class="no-stream-icon">&#128247;</div>
+          <p>Kamerayı başlatmak için sol paneli kullanın</p>
+        </div>
+      </div>
+
+      <!-- Canlı tespit listesi -->
+      <div class="detection-panel">
+        <h3 class="panel-title">Canlı Tespitler</h3>
+        <div id="detection-list" class="detection-list">
+          <span class="muted">Henüz tespit yok</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast bildirimleri -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
